@@ -1,3 +1,5 @@
 fn main() {
-    println!("Hello, world!");
+    let quantity: u32 = 3;
+    
+    println!("Cantidad: {}", quantity);
 }
