@@ -78,6 +78,13 @@ El proyecto Laravel debe permanecer intacto.
 
 ### Objetivos funcionales
 
+Prioridades confirmadas por Cristian el 14 de diciembre de 2026: alcanzar en Rust la funcionalidad del CotizaFlow Laravel de referencia, con multi-tenancy, control de roles, persistencia del catálogo de productos y servicios, persistencia de clientes de cada tenant y descuentos personalizados.
+
+- Modelar la pertenencia de los datos a cada tenant al diseñar la persistencia. Implementar y probar el aislamiento y los permisos en el backend; no depender únicamente de filtros de la interfaz.
+- Consultar el repositorio original para conocer roles, permisos y reglas de descuentos antes de trasladarlos. Los tipos de descuento, su alcance y sus límites deben verificarse; no asumirlos.
+- El descuento fijo de los primeros ejercicios es solo una simplificación pedagógica. Evolucionar hacia descuentos configurables por el usuario, con validación y persistencia según las reglas del dominio.
+- Vincular los ejercicios progresivamente con estos objetivos, manteniendo a Cristian como autor del código y sin adelantar dependencias o funcionalidades completas sin autorización.
+
 - Gestión de empresas.
 - Gestión de usuarios.
 - Gestión de clientes.
@@ -148,13 +155,17 @@ Resultado: API funcional de cotizaciones.
 - Transacciones.
 - Repositorios.
 - Pruebas de integración.
+- Persistencia de productos, servicios y clientes asociados a su tenant; considerar esta pertenencia desde las migraciones iniciales del dominio.
+- Persistencia de descuentos personalizados según las reglas verificadas del proyecto original.
 
 ### Fase 4 — Arquitectura SaaS
 
 - Autenticación.
 - Autorización.
+- Control de roles y permisos según el modelo funcional de CotizaFlow.
 - Usuarios y empresas.
 - Aislamiento multi-tenant.
+- Pruebas que impidan consultar o modificar datos de otro tenant y ejecutar operaciones sin permiso.
 - Seguridad.
 - Validación de datos.
 
