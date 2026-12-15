@@ -13,6 +13,13 @@ fn main() {
         String::from("correo@example.com"),
     );
     let status: QuoteStatus = QuoteStatus::Draft;
+    let statuses = [
+        QuoteStatus::Draft,
+        QuoteStatus::Scheduled,
+        QuoteStatus::PendingCustomer,
+        QuoteStatus::Accepted,
+        QuoteStatus::Rejected,
+    ];
 
     client.show();
     client.append_suffix(" sPa");
@@ -27,6 +34,10 @@ fn main() {
     println!("Id: {}", client.id);
     println!("Estado: {}", status.label());
     println!("Editable: {}", status.is_editable());
+
+    for status in &statuses {
+        println!("{} - Editable: {}", status.label(), status.is_editable());
+    }
 }
 
 /*
