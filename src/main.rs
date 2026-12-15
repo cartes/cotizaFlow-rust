@@ -5,13 +5,14 @@ fn main() {
     let discount = calculate_discount(subtotal);
     let total: u64 = subtotal - discount;
 
-    let mut client = Client {
-        id: 1,
-        tenant_id: 1,
-        name: String::from("Juanito Perez"),
-        rut: String::from("12345678-9"),
-        email: String::from("correo@example.com"),
-    };
+    let mut client = Client::new(
+        1,
+        1,
+        String::from("Juanito Perez"),
+        String::from("12345678-9"),
+        String::from("correo@example.com"),
+    );
+    let status: QuoteStatus = QuoteStatus::Draft;
 
     client.show();
     client.append_suffix(" sPa");
@@ -24,6 +25,8 @@ fn main() {
     println!("Rut: {}", client.rut);
     println!("Tenant id: {}", client.tenant_id);
     println!("Id: {}", client.id);
+    println!("Estado: {}", status.label());
+    println!("Editable: {}", status.is_editable());
 }
 
 /*
@@ -49,11 +52,48 @@ struct Client {
 }
 
 impl Client {
+    fn new(id: u64, tenant_id: u64, name: String, rut: String, email: String) -> Self {
+        Self {
+            id,
+            tenant_id,
+            name,
+            rut,
+            email,
+        }
+    }
+
     fn show(&self) {
         println!("Cliente: {}", self.name);
     }
 
     fn append_suffix(&mut self, suffix: &str) {
         self.name.push_str(suffix);
+    }
+}
+
+/// Estados de cotizaciones
+///   
+
+enum QuoteStatus {
+    Draft,
+    Scheduled,
+    PendingCustomer,
+    Accepted,
+    Rejected,
+}
+
+/// Implementación de métodos para QuoteStatus
+impl QuoteStatus {
+    fn label(&self) -> &str {
+        match self {
+            Self::Draft => "Borrador",
+            Self::Scheduled => "Programada",
+            Self::PendingCustomer => "Pendiente",
+            Self::Accepted => "Aceptada",
+            Self::Rejected => "Rechazada",
+        }
+    }
+    fn is_editable(&self) -> bool {
+        matches!(self, Self::Draft | Self::Scheduled | Self::PendingCustomer)
     }
 }
