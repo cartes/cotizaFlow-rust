@@ -4,18 +4,26 @@ fn main() {
     let subtotal = calculate_subtotal(quantity, unit_price);
     let discount = calculate_discount(subtotal);
     let total: u64 = subtotal - discount;
-    let mut client_name = String::from("Panadería los Aromos");
-    let original_name = &client_name;
 
-    println!("Nombre Original: {}", original_name);
+    let mut client = Client {
+        id: 1,
+        tenant_id: 1,
+        name: String::from("Juanito Perez"),
+        rut: String::from("12345678-9"),
+        email: String::from("correo@example.com"),
+    };
 
-    show_client(&client_name);
-    append_client_name(&mut client_name);
-    
-    println!("Preparando cotización para: {client_name}");
+    client.show();
+    client.append_suffix(" sPa");
+
+    println!("Preparando cotización para: {}", client.name);
     println!("Subtotal: {}", subtotal);
     println!("Discount: {}", discount);
     println!("Total: {}", total);
+    println!("Email: {}", client.email);
+    println!("Rut: {}", client.rut);
+    println!("Tenant id: {}", client.tenant_id);
+    println!("Id: {}", client.id);
 }
 
 /*
@@ -28,24 +36,24 @@ fn calculate_subtotal(quantity: u32, unit_price: u64) -> u64 {
 /*
     Función calculo descuento
 **/
-fn calculate_discount(subtotal: u64) -> u64  {
-    if subtotal >= 10000 {
-        2000
-    } else {
-        0
+fn calculate_discount(subtotal: u64) -> u64 {
+    if subtotal >= 10000 { 2000 } else { 0 }
+}
+
+struct Client {
+    id: u64,
+    tenant_id: u64,
+    name: String,
+    rut: String,
+    email: String,
+}
+
+impl Client {
+    fn show(&self) {
+        println!("Cliente: {}", self.name);
     }
-}
 
-/*
-    Función muestra nombre cliente
-**/
-fn show_client(client_name: &str) {
-    println!("Cliente: {}", client_name);
-}
-
-/*
-    Función agrega nombre cliente
-**/
-fn append_client_name(client_name: &mut String) {
-    client_name.push_str(" SPA");
+    fn append_suffix(&mut self, suffix: &str) {
+        self.name.push_str(suffix);
+    }
 }
