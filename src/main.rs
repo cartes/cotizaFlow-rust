@@ -1,10 +1,4 @@
 fn main() {
-    let quantity: u32 = 3;
-    let unit_price: u64 = 5000;
-    let subtotal = calculate_subtotal(quantity, unit_price);
-    let discount = calculate_discount(subtotal);
-    let total: u64 = subtotal - discount;
-
     let mut client = Client::new(
         1,
         1,
@@ -29,22 +23,11 @@ fn main() {
     client.show();
     client.append_suffix(" sPa");
 
-    println!("Preparando cotización para: {}", client.name);
-    println!("Subtotal: {}", subtotal);
-    println!("Discount: {}", discount);
-    println!("Total: {}", total);
-    println!("Email: {}", client.email);
-    println!("Rut: {}", client.rut);
-    println!("Tenant id: {}", client.tenant_id);
-    println!("Id: {}", client.id);
-    println!("Estado: {}", status.label());
-    println!("Editable: {}", status.is_editable());
-
     for status in &statuses {
         println!("{} - Editable: {}", status.label(), status.is_editable());
     }
 
-    let mut total = 0;
+    let mut subtotal = 0;
     for item in &items {
         let item_subtotal = item.subtotal();
         println!(
@@ -52,8 +35,21 @@ fn main() {
             item.id, item.description, item.quantity, item.unit_price, item_subtotal,
         );
 
-        total += &item_subtotal;
+        subtotal += item_subtotal;
     }
+    let discount = calculate_discount(subtotal);
+    let total = subtotal - discount;
+
+    println!("Preparando cotización para: {}", client.name);
+    println!("Subtotal: {}", subtotal);
+    println!("Discount: {}", discount);
+    println!("Email: {}", client.email);
+    println!("Rut: {}", client.rut);
+    println!("Tenant id: {}", client.tenant_id);
+    println!("Id: {}", client.id);
+    println!("Estado: {}", status.label());
+    println!("Editable: {}", status.is_editable());
+
     println!("Cantidad de items: {}", items.len());
     println!("Total: {}", total);
 }
