@@ -21,6 +21,11 @@ fn main() {
         QuoteStatus::Rejected,
     ];
 
+    let mut items: Vec<QuoteItem> = Vec::new();
+    items.push(QuoteItem::new(1, "Desarrollo web".to_string(), 1, 350000));
+    items.push(QuoteItem::new(2, "Hosting mensual".to_string(), 12, 5000));
+    items.push(QuoteItem::new(3, "Correo corporativo".to_string(), 3, 5000));
+
     client.show();
     client.append_suffix(" sPa");
 
@@ -38,6 +43,19 @@ fn main() {
     for status in &statuses {
         println!("{} - Editable: {}", status.label(), status.is_editable());
     }
+
+    let mut total = 0;
+    for item in &items {
+        let item_subtotal = item.subtotal();
+        println!(
+            "id: {} - {} - Cantidad: {} - Precio unitario: {} - Subtotal {}",
+            item.id, item.description, item.quantity, item.unit_price, item_subtotal,
+        );
+
+        total += &item_subtotal;
+    }
+    println!("Cantidad de items: {}", items.len());
+    println!("Total: {}", total);
 }
 
 /*
@@ -106,5 +124,28 @@ impl QuoteStatus {
     }
     fn is_editable(&self) -> bool {
         matches!(self, Self::Draft | Self::Scheduled | Self::PendingCustomer)
+    }
+}
+
+/// Items de cotización
+struct QuoteItem {
+    id: u64,
+    description: String,
+    quantity: u32,
+    unit_price: u64,
+}
+
+impl QuoteItem {
+    fn new(id: u64, description: String, quantity: u32, unit_price: u64) -> Self {
+        Self {
+            id,
+            description,
+            quantity,
+            unit_price,
+        }
+    }
+
+    fn subtotal(&self) -> u64 {
+        self::calculate_subtotal(self.quantity, self.unit_price)
     }
 }
